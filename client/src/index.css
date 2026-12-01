@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Albert Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Albert Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-canvas: #e8ecf1;
+  --color-ink: #121418;
+  --color-ink-soft: #3a3f4a;
+  --color-muted: #69707d;
+  --color-paper: #ffffff;
+  --color-line: #c9d0da;
+  --color-lemon: #ffe14d;
+  --color-mint: #7ce0b5;
+  --color-sky: #7cc4ff;
+  --color-coral: #ff7a6b;
+  --color-lilac: #c9a7ff;
+  --color-peach: #ffb86b;
+
+  --shadow-brut: 4px 4px 0 0 #121418;
+  --shadow-brut-sm: 2px 2px 0 0 #121418;
+  --shadow-brut-lg: 8px 8px 0 0 #121418;
+
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-fade: fade 0.2s ease both;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    background-image: radial-gradient(#b9c2cf 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-lemon);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+/* Thin scrollbars for the horizontal board */
+.board-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink) transparent;
+}
+
+/* Press effect for brutalist buttons */
+.press {
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.press:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+}
+.press:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
